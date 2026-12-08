@@ -1528,15 +1528,15 @@ for STRATUM in $(echo ${QPHYLOS} | sed "s/,/\n/g" | tail -n +2); do
 done
 
 # Obtain the founder-corrected gene ages
-grep "#" ${NCBITAX}_founder_events.tsv | sed 's/_family//g' | awk -F "\t" '{ print $1"\t"$2"\t"$3 }' > ${NCBITAX}_founder-corrected_gene_ages.tsv
-grep -v "#" ${NCBITAX}_founder_events.tsv | awk -F'\t' 'BEGIN{OFS="\t"}
+grep "#" ${OUTDIR}/${NCBITAX}_founder_events.tsv | sed 's/_family//g' | awk -F "\t" '{ print $1"\t"$2"\t"$3 }' > ${OUTDIR}/${NCBITAX}_founder-corrected_gene_ages.tsv
+grep -v "#" ${OUTDIR}/${NCBITAX}_founder_events.tsv | awk -F'\t' 'BEGIN{OFS="\t"}
 {
     n = split($1, genes, ",")
 
     for (i = 1; i <= n; i++) {
 		print genes[i], $2, $3
 	}
-}' | sort >> ${NCBITAX}_founder-corrected_gene_ages.tsv
+}' | sort >> ${OUTDIR}/${NCBITAX}_founder-corrected_gene_ages.tsv
 
 # Calculate the number of founder-corrected genes per phylostratum
 echo -e "#number_of_genes\tphylostratum\tphylorank" > ${OUTDIR}/${NCBITAX}_founder-corrected_gene_age_summary.tsv
