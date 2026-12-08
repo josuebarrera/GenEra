@@ -1720,15 +1720,15 @@ if [[ -f ${DIVERGENCE} ]]; then
 	mv ${OUTDIR}/${NCBITAX}_bitscores.tsv ${OUTDIR}/${NCBITAX}_abSENSE_results/
 
 	# Obtain the founder-corrected ages for the genes that passed the HDF test
-	grep "#" ${NCBITAX}_HDF_founder_events.tsv | sed 's/_family//g' | awk -F "\t" '{ print $1"\t"$2"\t"$3 }' > ${NCBITAX}_HDF_founder-corrected_gene_ages.tsv
-	grep -v "#" ${NCBITAX}_HDF_founder_events.tsv | awk -F'\t' 'BEGIN{OFS="\t"}
+	grep "#" ${OUTDIR}/${NCBITAX}_HDF_founder_events.tsv | sed 's/_family//g' | awk -F "\t" '{ print $1"\t"$2"\t"$3 }' > ${OUTDIR}/${NCBITAX}_HDF_founder-corrected_gene_ages.tsv
+	grep -v "#" ${OUTDIR}/${NCBITAX}_HDF_founder_events.tsv | awk -F'\t' 'BEGIN{OFS="\t"}
 	{
 		n = split($1, genes, ",")
 
 		for (i = 1; i <= n; i++) {
 			print genes[i], $2, $3
 		}
-	}' | sort >> ${NCBITAX}_HDF_founder-corrected_gene_ages.tsv
+	}' | sort >> ${OUTDIR}/${NCBITAX}_HDF_founder-corrected_gene_ages.tsv
 
 	# Calculate the number of founder-corrected genes that passed the HDF test
 	echo -e "#number_of_genes\tphylostratum\tphylorank" > ${OUTDIR}/${NCBITAX}_HDF_founder-corrected_gene_age_summary.tsv
